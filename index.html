@@ -7,9 +7,10 @@
   <meta name="theme-color" content="#161817">
   <title>Bergstrøm Eiendomsservice – Vaktmester og vedlikehold</title>
   <link rel="icon" href="bergstrom-ikon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=eiendomsservice">
+  <link rel="stylesheet" href="style.css?v=kontaktskjema">
   <script src="meny.js" defer></script>
   <script src="galleri.js" defer></script>
+  <script src="kontakt.js" defer></script>
 </head>
 <body id="topp">
   <a class="skip-link" href="#innhold">Hopp til innhold</a>
@@ -51,10 +52,13 @@
         <div class="hero-copy">
           <h1 id="forside-tittel">Vaktmester og eiendomsdrift</h1>
           <p class="hero-intro">Vi tar vare på bygg og uteområder gjennom hele året.</p>
-          <a class="button" href="#tjenester">
-            Se tjenestene
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
-          </a>
+          <div class="hero-actions">
+            <a class="button" href="#tilbud">Be om tilbud</a>
+            <a class="button button-outline" href="#tjenester">
+              Se tjenestene
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <figure class="hero-visual">
@@ -260,11 +264,54 @@
         <div>
           <p class="eyebrow">Kontakt</p>
           <h2 id="kontakt-tittel">Hva trenger du hjelp med?</h2>
+          <ul class="contact-links">
+            <li><a href="tel:+4799454750">99 45 47 50</a></li>
+            <li><a href="mailto:post@bergstromservice.no">post@bergstromservice.no</a></li>
+          </ul>
         </div>
-        <ul class="contact-links">
-          <li><a href="tel:+4799454750">99 45 47 50</a></li>
-          <li><a href="mailto:post@bergstromservice.no">post@bergstromservice.no</a></li>
-        </ul>
+        <form class="contact-form" id="tilbud" tabindex="-1" aria-labelledby="tilbud-tittel" aria-describedby="tilbud-info">
+          <h3 id="tilbud-tittel">Be om tilbud eller send en melding</h3>
+          <p id="tilbud-info">Testversjon. Bruk gjerne eksempeldata. Ingenting sendes eller lagres.</p>
+          <div class="contact-fields">
+            <label>
+              Henvendelse
+              <select>
+                <option>Be om tilbud</option>
+                <option>Send en melding</option>
+              </select>
+            </label>
+            <label>
+              Navn
+              <input type="text" autocomplete="name" required>
+            </label>
+            <label>
+              E-post
+              <input type="email" autocomplete="email" required>
+            </label>
+            <label>
+              Telefonnummer
+              <input type="tel" autocomplete="tel" aria-describedby="tilbud-telefon-hjelp">
+              <small id="tilbud-telefon-hjelp">Påkrevd hvis du vil bli oppringt.</small>
+            </label>
+            <label>
+              Adresse for oppdraget (valgfritt)
+              <input type="text">
+            </label>
+            <label>
+              Hvordan vil du bli kontaktet?
+              <select id="kontaktmate">
+                <option value="epost">E-post</option>
+                <option value="telefon">Telefon</option>
+              </select>
+            </label>
+            <label class="contact-message">
+              Melding
+              <textarea rows="5" required></textarea>
+            </label>
+          </div>
+          <button class="button" type="button" hidden>Test skjemaet</button>
+          <p class="contact-status" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
